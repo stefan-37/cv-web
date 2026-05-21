@@ -1,0 +1,37 @@
+[
+    {
+        "name": "repo1",
+        "url": "",
+        "description": "This is the first repository.",
+        "language": "Python",
+        "stars": 150
+    },
+    {
+        "name": "repo2",
+        "url": "",
+        "description": "This is the second repository.",
+        "language": "JavaScript",
+        "stars": 200
+    },
+    {
+        "name": "repo3",
+        "url": "",
+        "description": "This is the third repository.",
+        "language": "Java",
+        "stars": 100
+    },
+    {
+        "name": "repo4",
+        "url": "",
+        "description": "This is the fourth repository.",
+        "language": "C++",
+        "stars": 75
+    },
+    {
+        "name": "repo5",
+        "url": "",
+        "description": "This is the fifth repository.",
+        "language": "Go",
+        "stars": 50
+    }
+]

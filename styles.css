@@ -1,0 +1,60 @@
+ul{
+    list-style-type: none;
+}
+
+nav ul{
+    display: flex;
+    flex-direction: row;
+    gap: 1em;
+    padding: 0;
+    margin: 0;
+}
+
+nav{
+    display: flex;
+    justify-content: center;
+    padding: 1em;
+}
+
+nav a{
+    text-decoration: none;
+    color: black;
+    border: 1px solid black;
+    padding: 0.5em 1em;
+    border-radius: 8px;
+}
+
+.card{
+    background-color: darkgray;
+    border-radius: 8px;
+    padding: 1rem;
+    margin: 1rem;
+}
+
+.card-name{
+    font-size: 1.5em;
+    font-weight: bold;
+    margin-bottom: 0.5em;
+}
+
+#content{
+    display: flex;
+    justify-content: center;
+}
+
+#repo-container{
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 1rem;
+    margin-top: 2rem;
+}
+
+.card-info{
+    background-color: lightgray;
+    border-radius: 8px;
+    padding: 1rem;
+    display: flex;
+    flex-direction: row;
+    align-items: center;
+    padding: 1rem;
+}
