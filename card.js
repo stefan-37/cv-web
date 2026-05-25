@@ -40,15 +40,16 @@ async function renderRepos(event){
         cards = data.map(Card).join("");
     }
     catch (error) {
-        cards = `<p>Error fetching repositories: ${error.message}</p>`;
+        cards = "";
     }
-    finally{
     if(count < 5){
         const repos = await fetch("repos.json")
         .then(repo => repo.json())
-        repo = repos.map(Card).join("");
-        cards += repo;
-        }   
+        const extra = repos.map(Card);
+
+        for(let i = 0; i < 5 - count; i++){
+            cards += extra[i];
+        }
     }
     document.getElementById("content").innerHTML = `<div id="repo-container">${cards}</div>`;
 }
