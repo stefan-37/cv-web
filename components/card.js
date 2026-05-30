@@ -34,7 +34,7 @@ async function renderRepos(event){
     let cards;
     let count = 0;
     try{
-        const data = await fetch("https://api.github.com/users/stefan-37/repos")
+        const data = await fetch("/api/route")
         .then(repo=> repo.json())
         count = data.length;
         cards = data
@@ -47,7 +47,7 @@ async function renderRepos(event){
     }
     finally{
     if(count < 5){
-        const repos = await fetch("repos.json")
+        const repos = await fetch("./components/repos.json")
         .then(repo => repo.json())
         let repo = repos.map(Card).join("");
         cards += repo;
