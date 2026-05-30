@@ -37,7 +37,10 @@ async function renderRepos(event){
         const data = await fetch("https://api.github.com/users/stefan-37/repos")
         .then(repo=> repo.json())
         count = data.length;
-        cards = data.map(Card).join("");
+        cards = data
+            .filter(s=>{return s[`fork`]===false})
+            .map(Card)
+            .join("");
     }
     catch (error) {
         cards = `<p>Error fetching repositories: ${error.message}</p>`;
