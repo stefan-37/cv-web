@@ -137,6 +137,29 @@ nav a.active {
     border-bottom: 1px solid var(--border);
 }
 
+/* Project search */
+
+#repo-search {
+    width: 100%;
+    box-sizing: border-box;
+    margin-bottom: 25px;
+    padding: 12px 16px;
+    font-size: 16px;
+    color: var(--light);
+    background-color: rgba(0, 0, 0, 0.4);
+    border: 1px solid var(--border);
+    border-radius: 6px;
+    outline: none;
+}
+
+#repo-search::placeholder {
+    color: var(--muted);
+}
+
+#repo-search:focus {
+    border-color: var(--accent);
+}
+
 /* Project cards */
 
 .card {

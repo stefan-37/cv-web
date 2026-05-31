@@ -28,31 +28,46 @@ function Card(repo){
     `;
 }
 
+let repoCache = [];
+
 async function renderRepos(event){
-    event.preventDefault();
+    if (event) event.preventDefault();
     document.getElementById("content").innerHTML = `<div class="loader"></div>`;
-    let cards;
-    let count = 0;
+
     try{
-        const data = await fetch("/api/route")
-        .then(repo=> repo.json())
-        count = data.length;
-        cards = data
-            .filter(s=>{return s[`fork`]===false})
-            .map(Card)
-            .join("");
+        const data = await fetch("/api/server").then(repo => repo.json());
+        repoCache = data.filter(s => s.fork === false);
+
+        if(repoCache.length < 5){
+            const repos = await fetch("./components/repos.json").then(repo => repo.json());
+            repoCache = repoCache.concat(repos);
+        }
     }
     catch (error) {
-        cards = `<p>Error fetching repositories: ${error.message}</p>`;
+        document.getElementById("content").innerHTML = `<p>Error fetching repositories</p>`;
+        return;
     }
-    finally{
-    if(count < 5){
-        const repos = await fetch("./components/repos.json")
-        .then(repo => repo.json())
-        let repo = repos.map(Card).join("");
-        cards += repo;
-        }   
-    }
-    document.getElementById("content").innerHTML = `<div id="repo-container">${cards}</div>`;
+
+    document.getElementById("content").innerHTML = `
+        <input id="repo-search" type="search" placeholder="Search projects..." autocomplete="off">
+        <div id="repo-container"></div>
+    `;
+
+    const search = document.getElementById("repo-search");
+    search.addEventListener("input", () => displayRepos(search.value));
+    displayRepos("");
+}
+
+function displayRepos(keyword){
+    const term = keyword.trim().toLowerCase();
+    const matches = repoCache.filter(repo =>
+        (repo.name || "").toLowerCase().includes(term) ||
+        (repo.description || "").toLowerCase().includes(term) ||
+        (repo.language || "").toLowerCase().includes(term)
+    );
+
+    document.getElementById("repo-container").innerHTML = matches.length
+        ? matches.map(Card).join("")
+        : `<p>No projects match "${keyword}".</p>`;
 }
 
