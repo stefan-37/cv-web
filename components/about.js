@@ -7,6 +7,9 @@ function renderAbout(event){
         <h3>University Lucian Blaga Sibiu</h3>
         <p>Computer Engineering &middot; 2024&ndash;2028</p>
 
+        <h3>Onisifor Ghibu High School</h3>
+        <p>Computer Science &middot; 2020&ndash;2024</p>
+
         <h2>Languages</h2>
         <ul>
             <li>Go</li>

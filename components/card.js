@@ -61,9 +61,7 @@ async function renderRepos(event){
 function displayRepos(keyword){
     const term = keyword.trim().toLowerCase();
     const matches = repoCache.filter(repo =>
-        (repo.name || "").toLowerCase().includes(term) ||
-        (repo.description || "").toLowerCase().includes(term) ||
-        (repo.language || "").toLowerCase().includes(term)
+        (repo.name || "").toLowerCase().includes(term) 
     );
 
     document.getElementById("repo-container").innerHTML = matches.length

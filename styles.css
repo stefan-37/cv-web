@@ -90,17 +90,33 @@ nav a.active {
 
 /* Home */
 
-#content h1 {
+#home-container {
+    align-self: center;       /* center inside the #content flex column */
+    width: fit-content;       /* box hugs the text instead of filling the panel */
+    max-width: 100%;
+    padding: 30px 40px;
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    background-color: rgba(0, 0, 0, 0.4);
+}
+
+#home-container h1 {
     font-size: 40px;
     margin: 0 0 10px 0;
 }
 
-#content h5 {
+#home-container h5 {
     font-size: 16px;
     color: var(--muted);
     margin: 0;
     text-transform: uppercase;
     letter-spacing: 2px;
+}
+
+#home-container p {
+    color: var(--muted);
+    margin: 20px 0 0 0;
+    max-width: 600px;
 }
 
 /* About */
