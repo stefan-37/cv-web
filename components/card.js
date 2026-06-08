@@ -29,6 +29,8 @@ function Card(repo){
 }
 
 let repoCache = [];
+let visibleCount = 0;
+const BATCH = 6;   // how many to reveal per click (3 rows × 3 cols)
 
 async function renderRepos(event){
     if (event) event.preventDefault();
@@ -51,21 +53,41 @@ async function renderRepos(event){
     document.getElementById("content").innerHTML = `
         <input id="repo-search" type="search" placeholder="Search projects..." autocomplete="off">
         <div id="repo-container"></div>
+        <div id="pager"></div>
     `;
 
     const search = document.getElementById("repo-search");
-    search.addEventListener("input", () => displayRepos(search.value));
+    search.addEventListener("input", () => { visibleCount = BATCH; displayRepos(search.value); });
+    visibleCount = BATCH;
     displayRepos("");
 }
 
 function displayRepos(keyword){
     const term = keyword.trim().toLowerCase();
     const matches = repoCache.filter(repo =>
-        (repo.name || "").toLowerCase().includes(term) 
+        (repo.name || "").toLowerCase().includes(term)
     );
 
-    document.getElementById("repo-container").innerHTML = matches.length
-        ? matches.map(Card).join("")
+    // clamp so a narrowed search can't leave visibleCount too high
+    visibleCount = Math.min(Math.max(visibleCount, BATCH), matches.length);
+
+    const shown = matches.slice(0, visibleCount);
+
+    document.getElementById("repo-container").innerHTML = shown.length
+        ? shown.map(Card).join("")
         : `<p>No projects match "${keyword}".</p>`;
+
+    renderLoadMore(matches.length, keyword);
+}
+
+function renderLoadMore(total, keyword){
+    const pager = document.getElementById("pager");
+    if (visibleCount >= total) { pager.innerHTML = ""; return; }
+
+    pager.innerHTML = `<button id="load-more">Load more (${total - visibleCount} left)</button>`;
+    document.getElementById("load-more").addEventListener("click", () => {
+        visibleCount += BATCH;
+        displayRepos(keyword);
+    });
 }
 

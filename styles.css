@@ -227,6 +227,28 @@ nav a.active {
     background-color: #3b8edb;
 }
 
+/* Load more */
+
+#pager {
+    display: flex;
+    justify-content: center;
+    margin-top: 20px;
+}
+
+#load-more {
+    color: var(--dark);
+    background-color: var(--accent);
+    border: none;
+    cursor: pointer;
+    font-size: 14px;
+    padding: 10px 20px;
+    border-radius: 4px;
+}
+
+#load-more:hover {
+    background-color: #3b8edb;
+}
+
 /* Loader */
 
 .loader {
