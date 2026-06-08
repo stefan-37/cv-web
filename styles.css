@@ -178,12 +178,17 @@ nav a.active {
 
 /* Project cards */
 
+#repo-container {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+    gap: 20px;
+}
+
 .card {
     background-color: rgba(0, 0, 0, 0.4);
     border: 1px solid var(--border);
     border-radius: 6px;
     padding: 20px;
-    margin-bottom: 20px;
 }
 
 .card-name h2 {
