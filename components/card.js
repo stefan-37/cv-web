@@ -22,7 +22,7 @@ function Card(repo){
         <div class="card-info">
             <p>Language: ${repo.language}</p>
             <p>Stars: ${repo.stargazers_count}</p>
-            <a href="${repo.svn_url}" target="_blank">Github</a>
+            <a  href="${repo.svn_url}" target="_blank">Github</a>
         </div>
     </div>
     `;

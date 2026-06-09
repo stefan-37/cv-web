@@ -23,6 +23,10 @@ body {
     background-color: var(--dark);
 }
 
+.card-name a:hover{
+    background-color: green;!important;
+}
+
 /* Blurred background image (sits behind everything) */
 body::before {
     content: "";
