@@ -23,7 +23,7 @@ body {
     background-color: var(--dark);
 }
 
-.card-name a:hover{
+.card-info a:hover{
     background-color: green;!important;
 }
 
